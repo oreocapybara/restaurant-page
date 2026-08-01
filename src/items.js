@@ -24,7 +24,7 @@ export default {
 			imgSrc: nova,
 		},
 		{
-			name: "Piattos Cheese",
+			name: "Mary Grace Cheese",
 			price: 25,
 			details: "Cheese flavored diamond shaped chips",
 			imgSrc: piattos,
