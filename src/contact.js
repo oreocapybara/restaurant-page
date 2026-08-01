@@ -1,59 +1,64 @@
+import { createElement } from "./createComponent.js";
+
 export default function ContactPage() {
 	const contentDiv = document.querySelector("#content");
 	contentDiv.classList = "contact";
 
-	const form = document.createElement("form");
-	form.classList = "contact-form";
-	// form.action = "/contact-data"
-	// form.method = "POST"
-	// form.target = "_blank";
+	//FORM
+	const form = createElement("form", { classList: "contact-form" });
+	const headline = createElement("h1", { textContent: "Send a message" });
 
-	const headline = document.createElement("h1");
-	headline.textContent = "Send a message";
-
-	const nameDiv = document.createElement("div");
-	nameDiv.classList = "name-container";
-
-	const fnameDiv = document.createElement("div");
-	fnameDiv.classList = "fname-container";
-	const fnameLabel = document.createElement("label");
-	fnameLabel.setAttribute("for", "fname");
-	fnameLabel.textContent = "First Name*";
-	const fname = document.createElement("input");
-	fname.name = "fname";
-	fname.type = "text";
-	fname.required = true;
-	fname.placeholder = "John";
-	fname.pattern = "[A-Za-z' \\-]{1,30}";
+	//Full Name (Required)
+	const nameDiv = createElement("div", { classList: "name-container" });
+	// First Name
+	const fnameDiv = createElement("div", { classList: "fname-container" });
+	const fnameLabel = createElement("label", {
+		textContent: "First Name*",
+		for: "fname",
+	});
+	const fname = createElement("input", {
+		id: "fname",
+		name: "fname",
+		type: "text",
+		required: true,
+		placeholder: "John",
+		pattern: "[A-Za-z' \\-]{1,30}",
+	});
 	fnameDiv.append(fnameLabel, fname);
-
+	// Last Name
 	const lnameDiv = document.createElement("div");
 	lnameDiv.classList = "lname-container";
-	const lnameLabel = document.createElement("label");
-	lnameLabel.setAttribute("for", "lname");
-	lnameLabel.textContent = "Last Name*";
-	const lname = document.createElement("input");
-	lname.name = "lname";
-	lname.type = "text";
-	lname.required = true;
-	lname.placeholder = "Doe";
-	lname.pattern = "[A-Za-z' \\-]{1,30}";
-
+	const lnameLabel = createElement("label", {
+		textContent: "First Name*",
+		for: "fname",
+	});
+	const lname = createElement("input", {
+		id: "fname",
+		name: "fname",
+		type: "text",
+		required: true,
+		placeholder: "John",
+		pattern: "[A-Za-z' \\-]{1,30}",
+	});
 	lnameDiv.append(lnameLabel, lname);
-
 	nameDiv.append(fnameDiv, lnameDiv);
 
-	const contactDiv = document.createElement("div");
-	contactDiv.classList = "contactNo-container";
-	const contactLabel = document.createElement("label");
-	contactLabel.textContent = "Contact Number*";
-	const contact = document.createElement("input");
-	contact.type = "tel";
-	contact.pattern = "[0-9]{3}-[0-9]{3}-[0-9]{4}";
-	contact.required = true;
-	contact.placeholder = "012-345-6789";
-	contact.maxLength = 12;
-	// ponytail: no cursor-position preservation on edit-in-middle, fine for a 10-digit field
+	// Contact Number (Required)
+	const contactDiv = createElement("div", {
+		classList: "contactNo-container",
+	});
+	const contactLabel = createElement("label", {
+		textContent: "Contact Number*",
+		for: "contactNumber",
+	});
+	const contact = createElement("input", {
+		id: "contactNumber",
+		type: "tel",
+		pattern: "[0-9]{3}-[0-9]{3}-[0-9]{4}",
+		required: true,
+		placeholder: "012-345-6789",
+		maxLength: 12,
+	});
 	contact.addEventListener("input", () => {
 		const digits = contact.value.replace(/\D/g, "").slice(0, 10);
 		contact.value = digits.replace(
@@ -63,17 +68,20 @@ export default function ContactPage() {
 	});
 	contactDiv.append(contactLabel, contact);
 
-	const textDiv = document.createElement("div");
-	textDiv.classList = "text-container";
-
-	const textLabel = document.createElement("label");
-	textLabel.textContent = "Leave a message";
-	const text = document.createElement("textarea");
+	// Text area (OPTIONAL)
+	const textDiv = createElement("div", { classList: "text-container" });
+	const textLabel = createElement("label", {
+		textContent: "Leave a message",
+		for: "text",
+	});
+	const text = createElement("textarea", { id: "text" });
 	textDiv.append(textLabel, text);
 
-	const submit = document.createElement("button");
-	submit.type = "submit";
-	submit.textContent = "Send Message";
+	// Submit
+	const submit = createElement("button", {
+		textContent: "Send Message",
+		type: "submit",
+	});
 
 	form.append(nameDiv, contactDiv, textDiv, submit);
 	contentDiv.append(headline, form);
