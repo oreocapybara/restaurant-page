@@ -1,29 +1,31 @@
+import { createElement } from "./createComponent.js";
+
 export default function HomePage() {
 	const contentDiv = document.querySelector("#content");
 	contentDiv.classList = "home";
 
 	//Headline
-	const headline = document.createElement("h1");
-	headline.textContent = "Tiyangge";
-	headline.classList = "headline";
+	const headline = createElement("h1", {
+		classList: "headline",
+		textContent: "Tiyangge.",
+	});
 
 	//statement
-	const statement = document.createElement("p");
-	statement.textContent = "Your one-stop shop for your families' needs";
-	statement.classList = "statement";
+	const statement = createElement("p", {
+		classList: "statement",
+		textContent: "Your one-stop shop for your families' needs",
+	});
 
 	//Details
-	const details = document.createElement("p");
-	details.textContent = "OPEN 6AM - 9PM";
-	details.classList = "details";
+	const details = createElement("p", {
+		textContent: "OPEN 6AM - 9PM",
+		classList: "details",
+	});
 
 	//Button
-	const cta = document.createElement("button");
-	cta.textContent = "Browse Goods";
-	cta.classList = "cta";
-
-	cta.addEventListener("click", () => {
-		Menu;
+	const cta = createElement("button", {
+		textContent: "Browse Goods",
+		classList: "cta",
 	});
 
 	//Combine and append
