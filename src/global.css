@@ -55,6 +55,8 @@ header {
 			font-size: 16px;
 			font-weight: 600;
 
+			cursor: pointer;
+
 			transition:
 				background ease-out 200ms,
 				color 200ms;
