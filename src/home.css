@@ -1,6 +1,6 @@
 .home {
 	height: 56dvh;
-	width: 60dvw;
+	width: 50dvw;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -52,7 +52,7 @@
 	}
 
 	.cta {
-		width: 100%;
+		width: 80%;
 		padding: 8px 0;
 		font-size: 24px;
 		font-weight: 500;

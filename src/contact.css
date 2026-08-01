@@ -19,7 +19,7 @@ body:has(.contact) {
 }
 
 .contact-form {
-	width: 56dvw;
+	width: 40dvw;
 	display: flex;
 	flex-direction: column;
 	padding: 16px;
@@ -66,11 +66,12 @@ body:has(.contact) {
 
 	input,
 	textarea {
-		padding: 8px;
+		padding: 16px;
 		border-radius: 8px;
 		border: 1.5px solid var(--body);
 		transition: outline 300ms ease-out, border 150ms ease-out;
 		font-family: "Pally";
+		font-size: 16;
 	}
 
 	input:focus,
