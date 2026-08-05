@@ -87,7 +87,7 @@
 	content: "";
 	position: absolute;
 	inset: 0;
-	background-image: url("./assets/hero.jpg");
+	background-image: url("../../assets/hero.jpg");
 	background-size: cover;
 	background-repeat: no-repeat;
 	opacity: 0.2;

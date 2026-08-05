@@ -1,4 +1,4 @@
-import { createElement } from "./createComponent.js";
+import { createElement } from "../../createComponent.js";
 
 export default function HomePage() {
 	const contentDiv = document.querySelector("#content");

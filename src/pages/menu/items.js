@@ -1,13 +1,13 @@
-import biscuit_choco from "./assets/items/biscuit_rebisco.png"
-import nova from "./assets/items/pantry_junkfood_nova.png"
-import piattos from "./assets/items/pantry_junkfood_piattos.png"
-import sardines from "./assets/items/pantry_can_sardines.png"
-import egg from "./assets/items/ref_egg.png"
-import nestea from "./assets/items/hanging_nestea_single.png"
-import shampoo from "./assets/items/hanging_head_shoulders_single.png"
-import coke from "./assets/items/ref_drink_coke.png"
-import royal from "./assets/items/ref_drink_royal.png"
-import sprite from "./assets/items/ref_drink_sprite.png"
+import biscuit_choco from "../../assets/items/biscuit_rebisco.png";
+import nova from "../../assets/items/pantry_junkfood_nova.png";
+import piattos from "../../assets/items/pantry_junkfood_piattos.png";
+import sardines from "../../assets/items/pantry_can_sardines.png";
+import egg from "../../assets/items/ref_egg.png";
+import nestea from "../../assets/items/hanging_nestea_single.png";
+import shampoo from "../../assets/items/hanging_head_shoulders_single.png";
+import coke from "../../assets/items/ref_drink_coke.png";
+import royal from "../../assets/items/ref_drink_royal.png";
+import sprite from "../../assets/items/ref_drink_sprite.png";
 
 export default {
 	junkfood: [
@@ -29,7 +29,6 @@ export default {
 			details: "Cheese flavored diamond shaped chips",
 			imgSrc: piattos,
 		},
-	
 	],
 	daily_goods: [
 		{
@@ -79,5 +78,5 @@ export default {
 			details: "Get me an Aseprite. Get it?",
 			imgSrc: sprite,
 		},
-	]
+	],
 };

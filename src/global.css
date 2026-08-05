@@ -28,6 +28,8 @@ body {
 	justify-content: center;
 	align-items: center;
 	background: var(--primary-bg);
+
+	font-family: "Pally";
 }
 
 header {

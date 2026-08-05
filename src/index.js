@@ -1,11 +1,11 @@
 import "./global.css";
-import "./home.css";
-import "./contact.css";
-import "./menu.css";
+import "./pages/contact/contact.css";
+import "./pages/home/home.css";
+import "./pages/menu/menu.css";
 
-import HomePage from "./home.js";
-import ContactPage from "./contact.js";
-import MenuPage from "./menu.js";
+import HomePage from "./pages/home/home.js";
+import ContactPage from "./pages/contact/contact.js";
+import MenuPage from "./pages/menu/menu.js";
 
 (function pageController() {
 	const contentDiv = document.querySelector("#content");

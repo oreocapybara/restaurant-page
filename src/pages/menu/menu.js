@@ -1,3 +1,4 @@
+import { createElement } from "../../createComponent.js";
 import items from "./items.js";
 
 export default function MenuPage() {
@@ -25,28 +26,24 @@ function createItem(name, price, details, imgSrc) {
 	const itemDiv = document.createElement("div");
 	itemDiv.classList.add("item-container");
 
-	const itemImage = document.createElement("img");
-	itemImage.src = imgSrc;
+	const itemImage = createElement("img", { src: imgSrc });
 
 	const detailContainer = document.createElement("div");
 
 	//ITEM NAME
-	const itemNameDiv = document.createElement("div");
-	const itemName = document.createElement("h2");
-	itemName.textContent = name;
+	const itemNameDiv = createElement("div", { classList: "name-price" });
+	const itemName = createElement("h2", { textContent: name });
 
 	//PRICE
-	const itemPrice = document.createElement("h2");
-	itemPrice.textContent = `₱${price}`;
+	const itemPrice = createElement("h2", {
+		textContent: `₱${price}`,
+	});
 
-	itemNameDiv.classList.add("name-price");
 	itemNameDiv.append(itemPrice, itemName);
 
-	const itemDetails = document.createElement("p");
-	itemDetails.textContent = details;
+	const itemDetails = createElement("p", { textContent: details });
 
 	detailContainer.append(itemNameDiv, itemDetails);
-
 	itemDiv.append(itemImage, detailContainer);
 
 	return itemDiv;
