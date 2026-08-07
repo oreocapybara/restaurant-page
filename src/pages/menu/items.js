@@ -10,7 +10,7 @@ import royal from "../../assets/items/ref_drink_royal.png";
 import sprite from "../../assets/items/ref_drink_sprite.png";
 
 export default {
-	junkfood: [
+	Junkfood: [
 		{
 			name: "Mismo Choco",
 			price: 15,
@@ -30,7 +30,7 @@ export default {
 			imgSrc: piattos,
 		},
 	],
-	daily_goods: [
+	Goods: [
 		{
 			name: "Old Town Sardines",
 			price: 20,
@@ -44,7 +44,7 @@ export default {
 			imgSrc: egg,
 		},
 	],
-	sachet: [
+	Sachet: [
 		{
 			name: "Zesty Apple",
 			price: 25,
@@ -59,7 +59,7 @@ export default {
 		},
 	],
 
-	drinks: [
+	Drinks: [
 		{
 			name: "Soda Soda",
 			price: 15,
