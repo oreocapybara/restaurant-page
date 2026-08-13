@@ -21,6 +21,6 @@
     "webpack-dev-server": "^6.0.0"
   },
   "dependencies": {
-    "swiper": "^14.0.7"
+    "swiper": "^14.1.0"
   }
 }

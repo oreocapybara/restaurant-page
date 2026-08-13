@@ -1,25 +1,44 @@
 import { createElement } from "../../createComponent.js";
+import { initSwiper, replaceSlides } from "../../swiper.js";
 import items from "./items.js";
 
 export default function MenuPage() {
 	const contentDiv = document.querySelector("#content");
-	contentDiv.classList = "menu";
+	contentDiv.classList = "menu swiper";
 
 	const headline = document.createElement("h1");
 	headline.textContent = "Menu";
 
-	const itemsContainer = createElement("div", { classList: "main-wrapper" });
-	
+	// const swiperContainer = createElement("div", { classList: "swiper" });
+	const itemsContainer = createElement("div", {
+		classList: ["main-wrapper", "swiper-wrapper"],
+	});
+
+	const paginationContainer = createElement("div", {
+		classList: "swiper-pagination",
+	});
+
+	const prevButton = createElement("div", {
+		classList: "swiper-button-prev",
+	});
+	const nextButton = createElement("div", {
+		classList: "swiper-button-next",
+	});
+
 	function renderItems(category) {
-		itemsContainer.replaceChildren();
+		replaceSlides(() => {
+			itemsContainer.replaceChildren();
 
-		const selected =
-			category === "All" ? Object.values(items).flat() : items[category] ?? [];
+			const selected =
+				category === "All"
+					? Object.values(items).flat()
+					: (items[category] ?? []);
 
-		selected.forEach((item) => {
-			itemsContainer.append(
-				createItem(item.name, item.price, item.details, item.imgSrc),
-			);
+			selected.forEach((item) => {
+				itemsContainer.append(
+					createItem(item.name, item.price, item.details, item.imgSrc),
+				);
+			});
 		});
 	}
 
@@ -63,20 +82,35 @@ export default function MenuPage() {
 		categoryContainer.append(button);
 	});
 	categoryContainer.append(indicator);
-	contentDiv.append(categoryContainer, itemsContainer);
+
+	// swiperContainer.append(
+	// 	itemsContainer,
+	// 	paginationContainer,
+	// 	prevButton,
+	// 	nextButton,
+	// );
+	contentDiv.append(
+		categoryContainer,
+		itemsContainer,
+		paginationContainer,
+		prevButton,
+		nextButton,
+	);
 
 	const defaultActive = categoryContainer.querySelector(".active");
 	if (defaultActive) moveIndicator(defaultActive);
-	renderItems("All")
+	renderItems("All");
+
+	initSwiper();
 }
 
 function createItem(name, price, details, imgSrc) {
-	const itemDiv = document.createElement("div");
-	itemDiv.classList.add("item-container");
+	const itemDiv = createElement("div", {
+		classList: ["item-container", "swiper-slide"],
+	});
 
 	const itemImage = createElement("img", { src: imgSrc });
-
-	const detailContainer = document.createElement("div");
+	const detailContainer = createElement("div");
 
 	//ITEM NAME
 	const itemNameDiv = createElement("div", { classList: "name-price" });
