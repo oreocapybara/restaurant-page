@@ -1,4 +1,5 @@
 import { createElement } from "../../createComponent.js";
+import MenuPage from "../menu/menu.js";
 
 export default function HomePage() {
 	const contentDiv = document.querySelector("#content");
@@ -26,6 +27,15 @@ export default function HomePage() {
 	const cta = createElement("button", {
 		textContent: "Browse Goods",
 		classList: "cta",
+	});
+
+	cta.addEventListener("click", () => {
+		contentDiv.replaceChildren();
+		const active = document.querySelector("header>nav");
+		active.querySelector(".active")?.classList.remove("active");
+
+		active.querySelector("#menu").classList.add("active");
+		MenuPage();
 	});
 
 	//Combine and append
