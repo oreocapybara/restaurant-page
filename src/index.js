@@ -39,7 +39,7 @@ import MenuPage from "./pages/menu/menu.js";
 
 	// Initial render
 	home.classList.add("active");
-	// HomePage();
+	HomePage();
 	// ContactPage()
-	MenuPage();
+	// MenuPage();
 })();

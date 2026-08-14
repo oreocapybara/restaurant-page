@@ -1,5 +1,5 @@
 import Swiper from "swiper";
-import { Navigation, Pagination } from "swiper/modules";
+import { EffectCreative, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -9,10 +9,10 @@ let swiperInstance;
 // Call after the .swiper element (and its slides) exist in the DOM.
 // Safe to call again on re-render — destroys the stale instance first.
 export function initSwiper() {
-	// swiperInstance?.destroy(true, true);
 
 	swiperInstance = new Swiper(".swiper", {
 		modules: [Navigation, Pagination],
+
 		direction: "horizontal",
 		loop: true,
 
@@ -42,4 +42,3 @@ export function replaceSlides(mutate) {
 	swiperInstance.loopCreate();
 	swiperInstance.update();
 }
-
